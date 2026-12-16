@@ -14,5 +14,5 @@ Chaque capteur correspond a 1 niveau de la cuve le 3ème étant le niveau critiq
  - des cables
 
 ## Chaine fonctionnel:
-![Schéma de la citerne](images/chaine_fonctionnelle.jpg)
+![chaine fonctionnelle](image/chaine_fonctionnelle.jpg)
 
