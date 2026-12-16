@@ -20,6 +20,9 @@ Le système comprend 3 capteurs correspondant chacun à un niveau:
 ## Chaine fonctionnel:
 ![chaine fonctionnelle](image/chaine_fonctionnelle.jpg)
 
+## Algorigramme
+
+
 ## Câblage
 | Composant | Broche ESP32 |
 |---|---|
@@ -32,5 +35,7 @@ Le système comprend 3 capteurs correspondant chacun à un niveau:
 | Buzzer | GPIO 5 |
 
 ## Schéma du montage
-Dans ce schéma les capteurs sont ici représenter par des interrupteur pour pouvoir tester le fonctionnement du montage comme on le souhaite
-![chaine fonctionnelle](image/chaine_fonctionnelle.jpg)
+Dans ce schéma les capteurs sont ici représenter par des interrupteur pour pouvoir tester le fonctionnement du montage comme on le souhaite.
+![schéma du montage](image/schéma_citerne.jpg)
+
+
