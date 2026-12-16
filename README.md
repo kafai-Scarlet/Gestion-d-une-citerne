@@ -21,7 +21,7 @@ Le système comprend 3 capteurs correspondant chacun à un niveau:
 ![chaine fonctionnelle](image/chaine_fonctionnelle.jpg)
 
 ## Algorigramme
-
+![algorigramme](image/algorigramme_.jpg)
 
 ## Câblage
 | Composant | Broche ESP32 |
@@ -38,4 +38,16 @@ Le système comprend 3 capteurs correspondant chacun à un niveau:
 Dans ce schéma les capteurs sont ici représenter par des interrupteur pour pouvoir tester le fonctionnement du montage comme on le souhaite.
 ![schéma du montage](image/schéma_citerne.jpg)
 
+## Code
 
+Le programme est écrit en C++ pour l’ESP32. Il lit les trois capteurs de niveau
+et commande les relais des pompes, la LED et le buzzer selon le niveau détecté.
+
+### Fichier
+Le code se trouve dans `src/main.cpp`.
+
+### Utilisation
+1. Ouvrir le projet dans l’environnement utilisé (par exemple Arduino IDE).
+2. Sélectionner la carte ESP32 et le port correspondant.
+3. Vérifier que les broches configurées dans le programme correspondent au tableau de câblage.
+4. Téléverser le programme sur l’ESP32.
