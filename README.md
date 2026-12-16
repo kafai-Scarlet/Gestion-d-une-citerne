@@ -1,12 +1,19 @@
-# Gestion-d'une-citerne
+# Gestion d'une citerne
 
 ## Description:
 l'objectif de ici est d'automatiser le contrôle du niveau d'une citerne grâce à des capteurs et des pompes.
 
-Le système comprend 3 capteurs correspondant chacun à un niveau:
-- niveau 1 : une pompe est activé
-- niveau 2 : les 2 pompes sont activé
-- niveau 3 : les 2 pompes, le voyant et le buzzer sont activé
+La citerne ce remplie seul nous faisons donc un système pour vider la citerne.
+
+La gestion du niveau de l'eau est gérer par 3 capteurs qu'on installe à différent niveau, lorsqu'un capteur détecte l'eau il envoie un signal à l'esp32 qui va gérer les information et activer les bon composants en fonction du niveau.
+
+il y a  donc 4 état dans ce système:
+- état 1 : rien n'est détecté donc les pompes sont toutes éteinte
+- état 2 : le capteur 1 détecte l'eau donc la pompe 1 est active
+- état 3 : les capteurs 1 et 2 détecte l'eau donc les pompes 1 et 2 sont activé
+- état 4 : les 3 capteurs détecte l'eau donc les pompes 1 et 2 ainsi que le voyant et l'alarme sont activé
+
+Nous avons un écran LCD est présent pour afficher l'état pour l'utilisateur.
 
 ## Composant utilisé:
  - Esp32 WROOM DevKitV1
