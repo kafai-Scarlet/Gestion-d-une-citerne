@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "name": "Untitled project",
+  "parts": [
+    {
+      "id": "esp321",
+      "type": "esp32",
+      "props": {
+        "wifiRssi": -52,
+        "wifiSsid": "Mokxi-Lab",
+        "wifiPassword": "breadboard",
+        "wifiMac": ""
+      },
+      "x": 160,
+      "y": 380,
+      "rot": 0
+    },
+    {
+      "id": "bb1",
+      "type": "breadboard",
+      "props": {},
+      "x": -360,
+      "y": -80,
+      "rot": 0
+    },
+    {
+      "id": "lcd1602i2c1",
+      "type": "lcd1602i2c",
+      "props": {
+        "address": 39,
+        "contrast": 0.75
+      },
+      "x": 860,
+      "y": 540,
+      "rot": 0,
+      "label": "LCD"
+    },
+    {
+      "id": "waterpump1",
+      "type": "waterpump",
+      "props": {
+        "model": "custom",
+        "voltage": 5,
+        "flow": 120,
+        "resistance": 4,
+        "inertia": 50,
+        "back_emf": 0.85
+      },
+      "x": 640,
+      "y": 880,
+      "rot": 0,
+      "label": "Pompe2"
+    },
+    {
+      "id": "waterpump2",
+      "type": "waterpump",
+      "props": {
+        "model": "custom",
+        "voltage": 5,
+        "flow": 120,
+        "resistance": 4,
+        "inertia": 50,
+        "back_emf": 0.85
+      },
+      "x": 660,
+      "y": 760,
+      "rot": 0,
+      "label": "Pompe1"
+    },
+    {
+      "id": "relay21",
+      "type": "relay2",
+      "props": {
+        "trigger": "high",
+        "coil": "5V",
+        "pull_ms": 10,
+        "release_ms": 5
+      },
+      "x": 360,
+      "y": 860,
+      "rot": 90
+    },
+    {
+      "id": "sw1",
+      "type": "slideswitch",
+      "props": {},
+      "x": -280,
+      "y": 80,
+      "rot": 0,
+      "label": "Capteur1"
+    },
+    {
+      "id": "sw2",
+      "type": "slideswitch",
+      "props": {},
+      "x": -120,
+      "y": 80,
+      "rot": 0,
+      "label": "Capteur2"
+    },
+    {
+      "id": "sw3",
+      "type": "slideswitch",
+      "props": {},
+      "x": 20,
+      "y": 80,
+      "rot": 0,
+      "label": "Capteur3"
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "props": {
+        "color": "red"
+      },
+      "x": 640,
+      "y": 80,
+      "rot": 0,
+      "label": "Voyant"
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 580,
+      "y": 140,
+      "rot": 0
+    },
+    {
+      "id": "buzzer1",
+      "type": "buzzer",
+      "props": {},
+      "x": 740,
+      "y": 60,
+      "rot": 0,
+      "label": "Alarme"
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": "esp321:VIN",
+      "to": "bb1:bp1",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": -320,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "from": "esp321:GND",
+      "to": "bb1:bn2",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": -300,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "from": "esp321:D21",
+      "to": "lcd1602i2c1:SDA",
+      "color": "#e8a33d",
+      "bends": [
+        {
+          "x": 1060,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "from": "esp321:D22",
+      "to": "lcd1602i2c1:SCL",
+      "color": "#e8a33d",
+      "bends": [
+        {
+          "x": 1080,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "from": "bb1:b6",
+      "to": "bb1:bn5",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": -240,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "from": "bb1:b5",
+      "to": "esp321:D26",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": -260,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "from": "lcd1602i2c1:VCC",
+      "to": "bb1:bp50",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1040,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "from": "lcd1602i2c1:GND",
+      "to": "bb1:bn50",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1020,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "from": "relay21:NO1",
+      "to": "waterpump2:V+",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 620,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "from": "relay21:NO2",
+      "to": "waterpump1:V+",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 660,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "from": "relay21:VCC",
+      "to": "bb1:bp34",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 460,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "from": "relay21:GND",
+      "to": "bb1:bn36",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 520,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "from": "relay21:IN1",
+      "to": "esp321:D4",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 500,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "w18",
+      "from": "relay21:IN2",
+      "to": "esp321:D2",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 480,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "w19",
+      "from": "relay21:COM1",
+      "to": "bb1:bn38",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 560,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "w20",
+      "from": "relay21:COM2",
+      "to": "bb1:bn40",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 600,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "from": "esp321:D19",
+      "to": "bb1:b47",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 580,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "w22",
+      "from": "bb1:b52",
+      "to": "bb1:bn43",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 680,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "w23",
+      "from": "esp321:D5",
+      "to": "bb1:b56",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 760,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "from": "waterpump2:V-",
+      "to": "bb1:bn42",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 660,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "w26",
+      "from": "waterpump1:V-",
+      "to": "bb1:bn41",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 640,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "from": "bb1:b14",
+      "to": "bb1:bn11",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": -80,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "from": "bb1:b57",
+      "to": "bb1:bn47",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 780,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "from": "bb1:b13",
+      "to": "esp321:D32",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": -100,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "from": "bb1:b20",
+      "to": "esp321:D34",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 40,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "w24",
+      "from": "bb1:b21",
+      "to": "bb1:bn17",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 60,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "projects": {
+    "*": {
+      "files": {
+        "sketch.ino": "// Mokxi.\n// This circuit has no board, so Run simulates the parts only.\n// Add a board and pick a program in its Firmware panel: the editor then shows\n// that program's source, and Run builds what you type here for that board.\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n"
+      },
+      "main": "sketch.ino"
+    },
+    "esp321": {
+      "files": {
+        "sketch.ino": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <string.h>\n\n//pin des différents capteurs\nconst int capteur1 = 26;\nconst int capteur2 = 32;\nconst int capteur3 = 34;\n\n//pin des 2 pompes\nconst int IN1 = 4;    //pin pompe1\nconst int IN2 = 2;    //pin pompe2\n\n//pin des signaux du niveau3\nconst int voyant = 19;\nconst int alarme = 5;\n\nconst int COLS = 16;\n\n//création des variables montrant donnant l'état des capteurs\nint etat1;\nint etat2;\nint etat3;\n\nLiquidCrystal_I2C lcd(0x27, COLS, 4);   //configuration du LCD\n\nvoid afficherLigne(int ligne, const char* texte) {\n  lcd.setCursor(0, ligne);\n  lcd.print(texte);\n\n  int longueur = strlen(texte);\n\n  for (int i = longueur; i < COLS; i++) {\n    lcd.print(' ');\n  }\n}\n\nvoid setup() {\n  //configuration des capteur comme bouton car ici représenté par des interrupteur\n  pinMode(capteur1, INPUT_PULLUP);\n  pinMode(capteur2, INPUT_PULLUP);\n  pinMode(capteur3, INPUT_PULLUP);\n\n  //configuration des pompes en sorties\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n\n  //configuration des signaux en sorties\n  pinMode(voyant, OUTPUT);\n  pinMode(alarme, OUTPUT);\n\n  //être sur que tout est arrêté au début\n  arreterTout();\n\n  Serial.begin(9600);\n\n  //initialisation du LCD\n  lcd.init();\n  lcd.backlight();\n\n  //affichage de l'état actuel\n  afficherLigne(0, \"Etat Systeme\");\n  afficherLigne(1, \"Initialisation\");\n}\n\nvoid loop() {\n  //permet de connaitre l'état de chaque capteur\n  etat1 = digitalRead(capteur1);\n  etat2 = digitalRead(capteur2);\n  etat3 = digitalRead(capteur3);\n\n  //écrit sur le moniteur série l'état des capteur\n  Serial.print(\"Capteur 1 : \");\n  Serial.print(etat1);\n  Serial.print(\" | Capteur 2 : \");\n  Serial.print(etat2);\n  Serial.print(\" | Capteur 3 : \");\n  Serial.println(etat3);\n\n  //défini ce qu'est une erreur\n  bool erreurDetectee =\n    (etat2 == HIGH && etat1 == LOW) ||\n    (etat3 == HIGH && (etat1 == LOW || etat2 == LOW));\n\n  //erreur détecter\n  if (erreurDetectee) {\n    afficherErreur();\n    delay(100);\n    return;\n  }\n\n  // État normal : remise à zéro des sorties d'alarme\n  digitalWrite(voyant, LOW);\n  digitalWrite(alarme, LOW);\n\n  if (etat1 == HIGH && etat2 == HIGH && etat3 == HIGH) {\n    // Niveau 3 : active toute les pompes et les signaux\n    digitalWrite(IN1, HIGH);\n    digitalWrite(IN2, HIGH);\n    digitalWrite(voyant, HIGH);\n    digitalWrite(alarme, HIGH);\n\n    //écrit l'état sur le LCD\n    afficherLigne(1, \"NIVEAU3\");\n  }\n  else if (etat1 == HIGH && etat2 == HIGH) {\n    // Niveau 2 : active toute les pompes\n    digitalWrite(IN1, HIGH);\n    digitalWrite(IN2, HIGH);\n\n   //écrit l'état sur le LCD\n    afficherLigne(1, \"NIVEAU2\");\n  }\n  else if (etat1 == HIGH) {\n    // Niveau 1 : active la pompe1 pas la pompe2\n    digitalWrite(IN1, HIGH);\n    digitalWrite(IN2, LOW);\n\n    //écrit l'état sur le LCD\n    afficherLigne(1, \"NIVEAU1\");\n  }\n  else {\n    // Aucun niveau détecté : aucune pompe active\n    digitalWrite(IN1, LOW);\n    digitalWrite(IN2, LOW);\n\n    //écrit l'état sur le LCD\n    afficherLigne(1, \"AUCUN NIVEAU\");\n  }\n\n  delay(100);  //attente de 100ms\n}\n\n//void pour arrêté tout le système\nvoid arreterTout() {\n  digitalWrite(IN1, LOW);\n  digitalWrite(IN2, LOW);\n  digitalWrite(voyant, LOW);\n  digitalWrite(alarme, LOW);\n}\n\n//void pour l'état d'erreur\nvoid afficherErreur() {\n  arreterTout();\n  afficherLigne(1, \"ERREUR SYSTEME\");\n}"
+      },
+      "main": "sketch.ino"
+    }
+  }
+}
