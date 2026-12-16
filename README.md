@@ -44,10 +44,13 @@ Le programme est écrit en C++ pour l’ESP32. Il lit les trois capteurs de nive
 et commande les relais des pompes, la LED et le buzzer selon le niveau détecté.
 
 ### Fichier
-Le code se trouve dans `src/main.cpp`.
+Le code se trouve dans le dossier `/Controle_Citerne_Pompe`.
 
 ### Utilisation
 1. Ouvrir le projet dans l’environnement utilisé (par exemple Arduino IDE).
 2. Sélectionner la carte ESP32 et le port correspondant.
 3. Vérifier que les broches configurées dans le programme correspondent au tableau de câblage.
 4. Téléverser le programme sur l’ESP32.
+
+## Simulation
+Vous pouvez télécharger le fichier ``
